@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – StreamHub</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main>
+  <div class="brand"><span class="logo" aria-hidden="true">S</span>StreamHub</div>
+  <h1>Datenschutz</h1>
+  <p class="mut">Stand: 13. Dezember 2026</p>
+
+  <h2>Worum es geht</h2>
+  <p>Diese Erklärung beschreibt, was StreamHub mit Daten aus Google-Konten macht, wenn ein Admin im Bereich „Postfach“ ein Gmail-Konto verbindet.
+     StreamHub ist ein privates Werkzeug eines Streaming-Teams. Verantwortlich ist der Betreiber von StreamHub (GitHub: Loxxler).</p>
+
+  <h2>Welche Rechte StreamHub anfragt</h2>
+  <ul>
+    <li>Nur <strong>Lesen</strong> von Gmail (<code>gmail.readonly</code>). StreamHub kann keine Mails senden, löschen oder verändern.</li>
+    <li>Die Adresse des verbundenen Kontos, damit die App anzeigen kann, welches Postfach verbunden ist.</li>
+  </ul>
+
+  <h2>Was mit Mails passiert</h2>
+  <ul>
+    <li>Mails werden nur abgerufen, wenn der Admin sie in der App öffnet oder die Liste lädt.</li>
+    <li>Mail-Inhalte werden <strong>nicht gespeichert</strong>, weder in der Datenbank noch in Dateien. Sie liegen nur kurz im Arbeitsspeicher, solange sie angezeigt werden.</li>
+    <li>Mails werden nicht an Dritte weitergegeben, nicht für Werbung genutzt und nicht zum Trainieren von KI verwendet.</li>
+    <li>Nur der Admin, der das Konto verbunden hat, sieht die Mails. Andere Teammitglieder haben keinen Zugriff.</li>
+  </ul>
+
+  <h2>Was gespeichert wird</h2>
+  <ul>
+    <li>Ein <strong>Zugangsschlüssel von Google</strong> (Refresh-Token), damit die Verbindung bestehen bleibt. Er wird <strong>verschlüsselt</strong> (AES-256-GCM) in der Datenbank von StreamHub (Supabase, Rechenzentrum in Frankfurt) abgelegt. Der Schlüssel zum Entschlüsseln liegt getrennt davon.</li>
+    <li>Die E-Mail-Adresse des verbundenen Kontos, die erteilten Rechte und der Zeitpunkt der Verbindung.</li>
+  </ul>
+
+  <h2>Verbindung trennen und Widerruf</h2>
+  <ul>
+    <li>In StreamHub: Postfach → <strong>Trennen</strong>. Dann widerruft StreamHub den Zugang bei Google und löscht den gespeicherten Schlüssel.</li>
+    <li>Jederzeit auch direkt bei Google: <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a> → StreamHub Postfach → Zugriff entfernen.</li>
+    <li>Wird ein Admin herabgestuft oder sein StreamHub-Konto gelöscht, kann er keine Mails mehr abrufen; mit dem Konto wird auch der Schlüssel gelöscht.</li>
+  </ul>
+
+  <h2>Google-Richtlinien</h2>
+  <p>Die Nutzung und Übertragung von Informationen, die StreamHub von Google-APIs erhält, entspricht der
+     <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+     einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
+
+  <h2>Deine Rechte</h2>
+  <p>Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen. Wende dich dazu an den Admin deines StreamHub-Teams.</p>
+
+  <footer>
+    <a href="index.html">Startseite</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Postfach – StreamHub</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main>
+  <div class="brand"><span class="logo" aria-hidden="true">S</span>StreamHub</div>
+  <div id="box" class="card wait" role="status" aria-live="polite">
+    <h1 id="title">Einen Moment …</h1>
+    <p id="text">Falls hier nichts passiert, kannst du dieses Fenster schließen und in StreamHub nachsehen.</p>
+  </div>
+  <p id="next" class="mut">Du kannst dieses Fenster jetzt schließen und zu StreamHub zurückkehren.</p>
+  <footer>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="index.html">Startseite</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var MSG = {
+    denied:        ['Verbindung abgebrochen', 'Du hast den Zugriff bei Google nicht erlaubt. Starte das Verbinden in StreamHub einfach noch einmal.'],
+    access_denied: ['Verbindung abgebrochen', 'Du hast den Zugriff bei Google nicht erlaubt. Starte das Verbinden in StreamHub einfach noch einmal.'],
+    state:         ['Link abgelaufen', 'Der Anmelde-Link ist abgelaufen oder wurde schon benutzt. Starte das Verbinden in StreamHub neu.'],
+    expired:       ['Link abgelaufen', 'Der Anmelde-Link ist abgelaufen oder wurde schon benutzt. Starte das Verbinden in StreamHub neu.'],
+    not_admin:     ['Keine Berechtigung', 'Nur Admins können ein Postfach verbinden.'],
+    scope:         ['Recht fehlt', 'Google hat das Leserecht für Gmail nicht erteilt. Bitte beim Verbinden den Haken für Gmail setzen.'],
+    network:       ['Keine Verbindung', 'Google war gerade nicht erreichbar. Bitte in ein paar Minuten noch einmal versuchen.'],
+    google:        ['Fehler bei Google', 'Google hat die Anmeldung nicht bestätigt. Bitte noch einmal versuchen.'],
+    config:        ['Noch nicht eingerichtet', 'Das Postfach ist auf dem Server noch nicht fertig eingerichtet. Bitte dem Admin Bescheid geben.'],
+    server:        ['Speichern fehlgeschlagen', 'Die Verbindung konnte nicht gespeichert werden. Bitte noch einmal versuchen.']
+  };
+  var box = document.getElementById('box');
+  var title = document.getElementById('title');
+  var text = document.getElementById('text');
+  var err = q.get('error');
+  if (q.get('ok') === '1') {
+    box.className = 'card ok';
+    title.textContent = 'Postfach verbunden';
+    text.textContent = 'Alles geklappt. StreamHub zeigt deine Mails gleich an.';
+    document.title = 'Verbunden – StreamHub';
+  } else if (err) {
+    var m = MSG[err] || ['Etwas ist schiefgelaufen', 'Das Verbinden hat nicht geklappt. Bitte in StreamHub noch einmal versuchen.'];
+    box.className = 'card bad';
+    title.textContent = m[0];
+    text.textContent = m[1];
+    document.title = 'Nicht verbunden – StreamHub';
+  } else {
+    title.textContent = 'Postfach';
+    text.textContent = 'Diese Seite erscheint nach dem Verbinden mit Google.';
+    document.getElementById('next').hidden = true;
+  }
+  if (history.replaceState) history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body>
+</html>
